@@ -1,0 +1,35 @@
+# ================== CONFIGURATION FILE ==================
+
+# ================== PROFILER ==================
+PROFILER_LOG_PATH=./logs/profiler/profiler.log
+PROFILER_LOGGING_TIMEOUT_SEC=20
+
+# ================= SCHEDULER ================
+SCHEDULER_ANOMALY_TO_EVENTS_PATH=./json-maps/anomaly_to_events.json
+SCHEDULER_HOOKPOINTS_TO_EVENTS_PATH=./json-maps/hookpoint_to_events.json
+SCHEDULER_QOS_TO_HOOKPOINT_PATH=./json-maps/qos_to_hookpoint.json
+SCHEDULER_HOOKPOINT_LOG_PATH=./logs/scheduler/hookpoint.log
+SCHEDULER_WEIGHT_LOG_PATH=./logs/scheduler/weight.log
+SCHEDULER_WEIGHT_UPDATE_INTERVAL_SEC=30
+OBSERVER_WEIGHT_UPDATE_TIME_OUT_SEC=5
+
+# ================= OBSERVER =================
+OBSERVER_EBPF_CODE_PATH=./ebpf-progs/observer_kern_perf_buffer.bpf.o
+OBSERVER_HOOKPOINT_TO_FUNC_PATH=./json-maps/hookpoint_to_func.json
+OBSERVER_INT_TO_HOOKPOINT_PATH=./json-maps/int_to_hookpoint.json
+OBSERVER_LOGGING_TIMEOUT_SEC=10
+OBSERVER_LOCK_TIMEOUT_MILLIS=10000
+
+OBSERVER_EVENTS_LOG_PATH=./logs/observer/events.log
+OBSERVER_SYSCALL_LOG_PATH=./logs/observer/syscall.log
+OBSERVER_OVERHEAD_LOG_PATH=./logs/observer/overhead.log
+
+# ================= Weight Learner =================
+WEIGHT_LEARNER_EVENTS_LOG_PATH=./logs/weight-learner/events.log
+WEIGHT_LEARNER_WEIGHT_LOG_PATH=./logs/weight-learner/weights.log
+WEIGHT_LEARNER_OVERHEAD_LOG_PATH=./logs/weight-learner/overhead.log
+WEIGHT_LEARNER_LR=1
+
+# ================= Metrics =================
+METRICS_SCHEDULER_LOG_PATH=./metrics/scheduler.txt
+METRICS_PROFILER_LOG_PATH=./metrics/profiler.txt

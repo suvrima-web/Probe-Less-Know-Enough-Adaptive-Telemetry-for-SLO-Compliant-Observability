@@ -1,0 +1,67 @@
+{
+  "kretprobe:__x64_sys_sendto": ["socket_send_end1"],
+  "kretprobe:__x64_sys_sendmsg": ["socket_send_end2"],
+  "kretprobe:__x64_sys_write": ["socket_send_end3", "disk_app_write_end1"],
+  "kretprobe:ksys_write": ["socket_send_end3", "disk_app_write_end1"],
+  "kretprobe:vfs_write": ["socket_send_end3", "disk_app_write_end1","disk_app_write_end2"],
+
+  "kprobe:tcp_retransmit_skb": ["packet_retransmit1"],
+
+  "kprobe:__x64_sys_recvfrom": ["socket_recv_start1"],
+  "kretprobe:__x64_sys_recvfrom": ["socket_recv_end1"],
+  "kprobe:__x64_sys_recvmsg": ["socket_recv_start2"],
+  "kretprobe:__x64_sys_recvmsg": ["socket_recv_end2"],
+  "kprobe:__x64_sys_read": ["socket_recv_start3", "disk_app_read_start1"],
+  "kprobe:ksys_read": ["socket_recv_start3", "disk_app_read_start1"],
+  "kprobe:vfs_read": [
+    "socket_recv_start3",
+    "disk_app_read_start1",
+    "disk_app_read_start2"
+  ],
+  "kretprobe:__x64_sys_read": ["socket_recv_end3", "disk_app_read_end1"],
+  "kretprobe:ksys_read": ["socket_recv_end3", "disk_app_read_end1"],
+  "kretprobe:vfs_read": [
+    "socket_recv_end3",
+    "disk_app_read_end1",
+    "disk_app_read_end2"
+  ],
+
+  "kprobe:sock_recvmsg": ["sock_recv_start", "tcp_delay"],
+  "kprobe:tcp_recvmsg": ["sock_recv_start", "tcp_delay"],
+  "kretprobe:sock_recvmsg": ["sock_recv_start", "tcp_delay"],
+  "kretprobe:tcp_recvmsg": ["sock_recv_end", "tcp_delay"],
+  "kprobe:sk_wait_data": ["tcp_data_wait"],
+  "kprobe:skb_copy_datagram_iter": ["tcp_delay"],
+  "kprobe:wake_up_process": ["tcp_data_wait", "context_switch"],
+
+  "kprobe:__x64_sys_epoll_wait": ["app_wait_io_enter1"],
+  "kprobe:do_epoll_wait": ["app_wait_io_enter1"],
+  "kprobe:ep_poll": ["app_wait_io_enter1"],
+  "kretprobe:__x64_sys_epoll_wait": ["app_wait_io_exit1"],
+  "kprobe:__x64_sys_poll": ["app_wait_io_enter2"],
+  "kprobe:do_sys_poll": ["app_wait_io_enter2"],
+  "kretprobe:__x64_sys_poll": ["app_wait_io_exit2"],
+  "kprobe:__x64_sys_pselect6": ["app_wait_io_enter3"],
+  "kprobe:do_select": ["app_wait_io_enter3"],
+  "kretprobe:__x64_sys_pselect6": ["app_wait_io_exit3"],
+
+  "kprobe:__x64_sys_pread64": ["disk_app_read_start2"],
+  "kretprobe:__x64_sys_pread64": ["disk_app_read_end2"],
+  "kprobe:generic_file_read_iter": ["file_generic_read"],
+  "tracepoint:filemap:mm_filemap_get_pages": ["page_cache"],
+  "tracepoint:filemap:mm_filemap_add_to_page_cache": ["page_cache"],
+  "kprobe:submit_bio": ["bio_submit"],
+  "tracepoint:block:block_bio_queue": ["bio_submit"],
+  "tracepoint:block:block_rq_insert": ["io_start"],
+  "tracepoint:block:block_rq_issue": ["io_start", "io_delay"],
+  "tracepoint:block:block_rq_complete": ["io_end", "io_delay"],
+
+  "kprobe:__x64_sys_write": ["disk_app_write_start1"],
+  "kprobe:ksys_write": ["disk_app_write_start1"],
+  "kprobe:vfs_write": ["disk_app_write_start1", "disk_app_write_start2"],
+  "kprobe:__x64_sys_pwrite64": ["disk_app_write_start2"],  "kretprobe:__x64_sys_pwrite64": ["disk_app_write_end2"],
+  "tracepoint:writeback:writeback_dirty_folio":["page_cache_dirty"],
+  "kprobe:generic_file_write_iter":["file_generic_write"],
+  "tracepoint:writeback:writeback_wait":["writeback_start"],
+  "tracepoint:writeback:writeback_start":["writeback_start"]
+}

@@ -1,0 +1,1 @@
+MongoDB disk write throughput 1000000000

@@ -1,0 +1,105 @@
+{
+  "high_net_read_latency": [
+    "socket_send_end1",
+    "socket_send_end2",
+    "socket_send_end3",
+    "packet_retransmit1",
+    "socket_recv_start1",
+    "socket_recv_start2",
+    "socket_recv_start3",
+    "socket_recv_end1",
+    "socket_recv_end2",
+    "socket_recv_end3",
+    "sock_recv_start",
+    "sock_recv_end",
+    "tcp_data_wait",
+    "tcp_delay",
+    "context_switch",
+    "app_wait_io_enter1",
+    "app_wait_io_enter2",
+    "app_wait_io_enter3",
+    "app_wait_io_exit1",
+    "app_wait_io_exit2",
+    "app_wait_io_exit3"
+  ],
+  "low_net_read_throughput": [
+    "socket_recv_start1",
+    "socket_recv_start2",
+    "socket_recv_start3",
+    "socket_recv_end1",
+    "socket_recv_end2",
+    "socket_recv_end3",
+    "tcp_delay",
+    "context_switch",
+    "app_wait_io_enter1",
+    "app_wait_io_enter2",
+    "app_wait_io_enter3",
+    "app_wait_io_exit1",
+    "app_wait_io_exit2",
+    "app_wait_io_exit3"
+  ],
+
+  "high_disk_read_latency": [
+    "disk_app_read_start1",
+    "disk_app_read_start2",
+    "disk_app_read_end1",
+    "disk_app_read_end2",
+    "file_generic_read",
+    "page_cache",
+    "context_switch",
+    "bio_submit",
+    "io_delay",
+    "io_start",
+    "io_end"
+  ],
+  "low_disk_read_througput": [
+    "disk_app_read_start1",
+    "disk_app_read_start2",
+    "disk_app_read_end1",
+    "disk_app_read_end2",
+    "context_switch",
+    "io_delay"
+  ],
+  "high_disk_read_error": [
+    "disk_app_read_start1",
+    "disk_app_read_start2",
+    "disk_app_read_end1",
+    "disk_app_read_end2",
+    "page_cache",
+    "bio_submit",
+    "io_start",
+    "io_end"
+  ],
+
+  "high_disk_write_latency": [
+    "disk_app_write_start1",
+    "disk_app_write_start2",
+    "disk_app_write_end1",
+    "disk_app_write_end2",
+    "file_generic_write",
+    "page_cache_dirty",
+    "writeback_start",
+    "context_switch",
+    "bio_submit",
+    "io_delay",
+    "io_start",
+    "io_end"
+  ],
+  "low_disk_write_througput": [
+    "disk_app_write_start1",
+    "disk_app_write_start2",
+    "disk_app_write_end1",
+    "disk_app_write_end2",
+    "context_switch",
+    "io_delay"
+  ],
+  "high_disk_write_error": [
+    "disk_app_write_start1",
+    "disk_app_write_start2",
+    "disk_app_write_end1",
+    "disk_app_write_end2",
+    "bio_submit",
+    "io_start",
+    "io_end"
+  ]
+}

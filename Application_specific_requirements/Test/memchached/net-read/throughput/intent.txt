@@ -1,0 +1,1 @@
+Memcached net read throughput 10000
